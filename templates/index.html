@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense AI | Your Fashion Advisor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="logo">Style<span>Sense</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#analyze">Analyze</a>
+            <a href="#">Trends</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your Style with <span class="italic">Intelligence</span></h1>
+            <p>AI-powered fashion advice tailored to your skin tone, gender, and occasion. Powered by LLaMA 3.3 70B.</p>
+            <a href="#analyze" class="btn-primary">Start Styling</a>
+        </div>
+        <div class="hero-image">
+            <div class="blob"></div>
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800" alt="Fashion">
+        </div>
+    </header>
+
+    <section id="analyze" class="analyzer-section">
+        <div class="card">
+            <h2>Style Discovery</h2>
+            <form id="styleForm">
+                <div class="upload-box" id="dropZone">
+                    <input type="file" id="photoInput" accept="image/*" hidden>
+                    <div class="upload-placeholder">
+                        <span class="icon">📸</span>
+                        <p>Click or drag your photo here</p>
+                        <small>Clear facial photos work best for skin tone analysis</small>
+                    </div>
+                    <img id="previewImg" class="hidden">
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label>Gender Preference</label>
+                        <select id="gender">
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Non-binary">Non-binary</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Occasion</label>
+                        <select id="occasion">
+                            <option value="Casual">Casual Wear</option>
+                            <option value="Formal">Formal / Business</option>
+                            <option value="Party">Party / Evening</option>
+                            <option value="Wedding">Traditional / Wedding</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">Generate Recommendations</button>
+            </form>
+        </div>
+
+        <div id="resultCard" class="card hidden results-container">
+            <div class="loading-spinner" id="loader"></div>
+            <div id="resultsContent">
+                <!-- Results injected here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
