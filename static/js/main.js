@@ -103,4 +103,45 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.innerText = 'Generate Recommendations';
         }
     });
+
+    // Load Trends
+    const loadTrends = async () => {
+        const trendsContent = document.getElementById('trendsContent');
+        if (!trendsContent) return;
+
+        try {
+            const response = await fetch('/api/trends');
+            const data = await response.json();
+
+            let html = '';
+            for (const [category, items] of Object.entries(data)) {
+                if (items.length === 0) continue;
+
+                html += `
+                <div class="category-group">
+                    <h3 class="category-title" style="margin-top: 2rem; border-bottom: 2px solid var(--primary-pink); padding-bottom: 0.5rem;">${category} Essentials</h3>
+                    <div class="products-grid">
+                        ${items.map(item => `
+                            <a href="${item.link}" target="_blank" class="product-card">
+                                <img src="${item.image}" alt="${item.name}" class="product-image" onerror="this.src='https://placehold.co/400x500?text=No+Image'">
+                                <div class="product-info">
+                                    <span class="product-brand">${item.brand} <span class="source-badge">${item.source}</span></span>
+                                    <div class="product-name">${item.name}</div>
+                                    <div class="product-price">${item.currency} ${item.price}</div>
+                                </div>
+                            </a>
+                        `).join('')}
+                    </div>
+                </div>
+                `;
+            }
+            trendsContent.innerHTML = html || '<p>No trends found available right now.</p>';
+
+        } catch (error) {
+            console.error('Error loading trends:', error);
+            trendsContent.innerHTML = '<p>Could not load trending items.</p>';
+        }
+    };
+
+    loadTrends();
 });

@@ -136,5 +136,16 @@ except Exception as e:
 def get_recommendations(occasion):
     return [item for item in RECOMMENDATIONS if item.get('dress_code') == occasion]
 
+@app.route('/api/trends')
+def trends():
+    # Group by dress code for the trends page
+    grouped = {}
+    for item in RECOMMENDATIONS:
+        code = item.get('dress_code', 'Other')
+        if code not in grouped:
+            grouped[code] = []
+        grouped[code].append(item)
+    return jsonify(grouped)
+
 if __name__ == '__main__':
     app.run(debug=True, port=5050)
