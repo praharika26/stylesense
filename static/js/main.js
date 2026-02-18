@@ -65,6 +65,33 @@ document.addEventListener('DOMContentLoaded', () => {
                                 `).join('') : ''}
                             </div>
                         </div>
+
+                        ${data.products && data.products.length > 0 ? `
+                        <div class="shopping-section">
+                            <h4>Curated for You</h4>
+                            ${['Clothing', 'Accessory', 'Hairstyle'].map(category => {
+                    const items = data.products.filter(p => p.category === category);
+                    if (items.length === 0) return '';
+                    return `
+                                <div class="category-group">
+                                    <div class="category-title">${category}</div>
+                                    <div class="products-grid">
+                                        ${items.map(item => `
+                                            <a href="${item.link}" target="_blank" class="product-card">
+                                                <img src="${item.image}" alt="${item.name}" class="product-image" onerror="this.src='https://placehold.co/400x500?text=No+Image'">
+                                                <div class="product-info">
+                                                    <span class="product-brand">${item.brand} <span class="source-badge">${item.source}</span></span>
+                                                    <div class="product-name">${item.name}</div>
+                                                    <div class="product-price">${item.currency} ${item.price}</div>
+                                                </div>
+                                            </a>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                `;
+                }).join('')}
+                        </div>
+                        ` : ''}
                     </div>
                 `;
             }

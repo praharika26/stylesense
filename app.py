@@ -7,6 +7,7 @@ import io
 import base64
 from dotenv import load_dotenv
 from groq import Groq
+import json
 
 load_dotenv()
 
@@ -105,7 +106,8 @@ def analyze():
             'gender': gender,
             'occasion': occasion,
             'message': ai_response.get('advice', 'Could not generate advice right now.'),
-            'colors': ai_response.get('colors', ['#000000', '#FFFFFF', '#808080'])
+            'colors': ai_response.get('colors', ['#000000', '#FFFFFF', '#808080']),
+            'products': get_recommendations(occasion)
         })
         
     except Exception as e:
@@ -116,8 +118,23 @@ def analyze():
             'gender': gender,
             'occasion': occasion,
             'message': f"Detected {skin_tone} skin tone. (AI service temporarily unavailable: {str(e)})",
-            'colors': ['#333333', '#777777', '#CCCCCC']
+            'colors': ['#333333', '#777777', '#CCCCCC'],
+            'products': get_recommendations(occasion)
         })
+
+# Load recommendations on startup
+RECOMMENDATIONS = []
+try:
+    if os.path.exists('data/recommendations.jsonl'):
+        with open('data/recommendations.jsonl', 'r') as f:
+            for line in f:
+                RECOMMENDATIONS.append(json.loads(line))
+    print(f"Loaded {len(RECOMMENDATIONS)} recommendations.")
+except Exception as e:
+    print(f"Error loading recommendations: {e}")
+
+def get_recommendations(occasion):
+    return [item for item in RECOMMENDATIONS if item.get('dress_code') == occasion]
 
 if __name__ == '__main__':
     app.run(debug=True, port=5050)

@@ -1,14 +1,20 @@
 :root {
-  --primary-pink: #ff0099; /* Neon Pink */
-  --secondary-pink: #33001b; /* Dark Pink Background */
-  --accent-pink: #ff66c4; /* Lighter Pink */
+  --primary-pink: #ff0099;
+  /* Neon Pink */
+  --secondary-pink: #33001b;
+  /* Dark Pink Background */
+  --accent-pink: #ff66c4;
+  /* Lighter Pink */
   --silver: #555555;
   --silver-light: #333333;
-  --bg-white: #050505; /* Almost Black */
-  --soft-gray: #121212; /* Dark Card Background */
+  --bg-white: #050505;
+  /* Almost Black */
+  --soft-gray: #121212;
+  /* Dark Card Background */
   --text-dark: #ffffff;
   --text-light: #cccccc;
-  --shadow: 0 10px 40px rgba(255, 0, 153, 0.15); /* Pink Glow */
+  --shadow: 0 10px 40px rgba(255, 0, 153, 0.15);
+  /* Pink Glow */
 }
 
 * {
@@ -240,12 +246,15 @@ select {
     grid-template-columns: 1fr;
     text-align: center;
   }
+
   .hero p {
     margin: 0 auto 2rem;
   }
+
   .form-grid {
     grid-template-columns: 1fr;
   }
+
   h1 {
     font-size: 2.8rem;
   }
@@ -259,8 +268,15 @@ select {
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .result-header {
@@ -306,7 +322,7 @@ select {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s, box-shadow 0.3s;
   cursor: pointer;
   border: 2px solid white;
@@ -314,7 +330,7 @@ select {
 
 .color-swatch:hover {
   transform: scale(1.15) rotate(5deg);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   z-index: 10;
 }
 
@@ -330,6 +346,106 @@ select {
 }
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shopping Section */
+.shopping-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--silver-light);
+}
+
+.shopping-section h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--primary-pink);
+  margin-bottom: 1.5rem;
+}
+
+.category-group {
+  margin-bottom: 2rem;
+}
+
+.category-title {
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+a.product-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+  display: block;
+}
+
+a.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border-color: var(--primary-pink);
+}
+
+.product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 1rem;
+}
+
+.product-brand {
+  font-size: 0.75rem;
+  color: var(--primary-pink);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+.product-name {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.3;
+}
+
+.product-price {
+  font-weight: 700;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.source-badge {
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-left: 5px;
+  float: right;
 }

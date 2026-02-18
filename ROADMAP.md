@@ -22,9 +22,9 @@
 - [x] Implement fallback recommendations for when API is unavailable
 
 ## Phase 5: Styling Engine & Shopping Links
-- [ ] Create recommendation mapping for different dress codes
-- [ ] Integrate curated shopping links for Indian retailers (Myntra, Zara, Amazon)
-- [ ] Add hairstyle and accessory suggestions
+- [x] Create recommendation mapping for different dress codes
+- [x] Integrate curated shopping links for Indian retailers (Myntra, Zara, Amazon)
+- [x] Add hairstyle and accessory suggestions
 
 ## Phase 6: Polish & Deployment
 - [ ] Add smooth JS animations (GSAP or similar)
