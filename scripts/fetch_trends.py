@@ -105,7 +105,17 @@ def fetch_and_store_trends():
                         
                         # Add a fake "buy link" if not present
                         if 'link' not in record:
-                             record['link'] = f"https://www.{record['source'].lower()}.com/search?q={record['name'].replace(' ', '+')}"
+                             query = record['name'].replace(' ', '+')
+                             source = record['source'].lower()
+                             
+                             if source == 'zara':
+                                 record['link'] = f"https://www.zara.com/in/en/search?searchTerm={query}&section=WOMAN"
+                             elif source == 'amazon':
+                                 record['link'] = f"https://www.amazon.in/s?k={query}"
+                             elif source == 'myntra':
+                                 record['link'] = f"https://www.myntra.com/{record['name'].replace(' ', '-').lower()}?rawQuery={query}"
+                             else:
+                                 record['link'] = "#"
                         
                         # Write as JSON line
                         f.write(json.dumps(record) + '\n')
