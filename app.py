@@ -53,10 +53,15 @@ def detect_skin_tone(image_bytes):
     else: return "Deep"
 
 @app.route('/')
+@app.route('/analyze')
 def index():
     return render_template('index.html')
 
-@app.route('/analyze', methods=['POST'])
+@app.route('/trends')
+def trends_page():
+    return render_template('trends.html')
+
+@app.route('/analyze/process', methods=['POST'])
 def analyze():
     if 'photo' not in request.files:
         return jsonify({'error': 'No photo uploaded'}), 400

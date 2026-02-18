@@ -1,19 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StyleSense AI | Your Fashion Advisor</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <nav>
         <div class="logo">Style<span>Sense</span></div>
         <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#analyze">Analyze</a>
-            <a href="#trends">Trends</a>
+            <a href="/">Home</a>
+            <a href="/analyze" class="active-link">Analyze</a>
+            <a href="/trends">Trends</a>
         </div>
     </nav>
 
@@ -25,7 +29,8 @@
         </div>
         <div class="hero-image">
             <div class="blob"></div>
-            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800" alt="Fashion">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=800"
+                alt="Fashion">
         </div>
     </header>
 
@@ -75,15 +80,7 @@
         </div>
     </section>
 
-    <section id="trends" class="analyzer-section">
-        <div class="card">
-            <h2>Trending Now</h2>
-            <div id="trendsContent">
-                <div class="loader"></div>
-            </div>
-        </div>
-    </section>
-
     <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
+
 </html>

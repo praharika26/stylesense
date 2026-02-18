@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSense AI | Trends Check</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">Style<span>Sense</span></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/analyze">Analyze</a>
+            <a href="/trends" class="active-link">Trends</a>
+        </div>
+    </nav>
+
+    <header class="hero" style="padding-bottom: 2rem;">
+        <div class="hero-content" style="text-align: center; width: 100%;">
+            <h1>Trending <span class="italic">Essentials</span></h1>
+            <p style="margin: 0 auto;">Curated picks for every occasion, updated daily.</p>
+        </div>
+    </header>
+
+    <section id="trends" class="analyzer-section">
+        <div class="card" style="max-width: 1200px;">
+            <h2>Trending Now</h2>
+            <div id="trendsContent">
+                <div class="loader"></div>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

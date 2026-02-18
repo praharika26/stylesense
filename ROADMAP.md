@@ -30,3 +30,9 @@
 - [ ] Add smooth JS animations (GSAP or similar)
 - [ ] Final UI/UX testing
 - [x] Documentation and setup guide
+
+## Phase 7: Route Separation
+- [x] Create `templates/trends.html` for dedicated trends page
+- [x] Refactor `index.html` to separate landing/analysis and trends
+- [x] Update `app.py` with `/trends` route rendering the template
+- [x] Update Navigation links and routing logic
